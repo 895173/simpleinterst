@@ -1,20 +1,34 @@
-# Function to calculate simple interest
-def simple_interest(principal, rate, time):
-    """
-    Formula: SI = (P * R * T) / 100
-    """
-    return (p * r * t) / 100
+# simple_interest.py
+# Program to calculate Simple Interest
 
-# Hard-coded values
-p = 10000   # Principal amount
-r = 5            # Interest rate in %
-t = 3            # Time in years
+import sys
 
-# Calculate simple interest
-si = simple_interest(principal, rate, time)
+def calculate_simple_interest(principal, rate, time):
+    """Calculate simple interest given principal, rate, and time."""
+    return (principal * rate * time) / 100
 
-# Print results
-print("Principal:", principal)
-print("Rate of Interest:", rate)
-print("Time (years):", time)
-print("Simple Interest =", si)
+
+if __name__ == "__main__":
+    print("=== Simple Interest Calculator ===")
+    try:
+        if len(sys.argv) == 4:
+            # Case 1: Arguments passed (for Jenkins or CLI)
+            p = float(sys.argv[1])
+            r = float(sys.argv[2])
+            t = float(sys.argv[3])
+        else:
+            # Case 2: No arguments passed (for console use)
+            p = float(input("Enter the principal amount: "))
+            r = float(input("Enter the rate of interest (%): "))
+            t = float(input("Enter the time (in years): "))
+
+        print("=== Program parameters ===")
+        print("Principal Amount :", p)
+        print("Rate of Interest :", r)
+        print("Time in years :", t)
+
+        interest = calculate_simple_interest(p, r, t)
+        print(f"\nSimple Interest = {interest:.2f}")
+
+    except ValueError:
+        print("Invalid input! Please enter numeric values.")
